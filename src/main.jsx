@@ -14,16 +14,16 @@ import { WishlistProvider } from "./context/WishlistContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <ThemeProvider>
-        <WishlistProvider>
-          <CartProvider>
-            <Toaster position="top-right" />
-            <App />
-          </CartProvider>
-        </WishlistProvider>
-      </ThemeProvider>
-    </BrowserRouter>
-  </React.StrictMode>
+
+  <BrowserRouter>
+    <ThemeProvider>
+      <WishlistProvider>
+        <CartProvider>
+          <Toaster position="top-right" />
+          <App />
+        </CartProvider>
+      </WishlistProvider>
+    </ThemeProvider>
+  </BrowserRouter>
+
 );

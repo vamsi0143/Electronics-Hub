@@ -12,23 +12,29 @@ export const CartProvider = ({ children }) => {
     }, [cart]);
 
     const addToCart = (product) => {
-        const exists = cart.find((item) => item.id === product.id);
+        setCart((prevCart) => {
+            const exists = prevCart.find((item) => item.id === product.id);
 
-        if (exists) {
-            setCart(
-                cart.map((item) =>
+            if (exists) {
+                return prevCart.map((item) =>
                     item.id === product.id
                         ? { ...item, qty: item.qty + 1 }
                         : item
-                )
-            );
-        } else {
-            setCart([...cart, { ...product, qty: 1 }]);
-        }
+                );
+            }
+
+            return [...prevCart, { ...product, qty: 1 }];
+        });
     };
 
     const removeFromCart = (id) => {
-        setCart(cart.filter((item) => item.id !== id));
+        setCart((prevCart) =>
+            prevCart.filter((item) => item.id !== id)
+        );
+    };
+
+    const clearCart = () => {
+        setCart([]);
     };
 
     return (
@@ -37,6 +43,7 @@ export const CartProvider = ({ children }) => {
                 cart,
                 addToCart,
                 removeFromCart,
+                clearCart,
             }}
         >
             {children}

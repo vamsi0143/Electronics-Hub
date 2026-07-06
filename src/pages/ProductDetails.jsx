@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -24,6 +25,12 @@ function ProductDetails() {
     );
 
     const [quantity, setQuantity] = useState(1);
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
+    }, [id]);
 
     if (!product) {
         return (
@@ -43,55 +50,74 @@ function ProductDetails() {
         <>
             <Navbar />
 
-            <section className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-2 gap-12">
+            <section className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-2 gap-16 items-start">
 
                 <ProductSlider images={product.images} />
 
-                <div>
+                <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-8">
 
-                    <p className="text-blue-600 font-semibold">
+                    <p className="text-cyan-600 font-semibold uppercase tracking-wider">
                         {product.brand}
                     </p>
 
-                    <h1 className="text-4xl font-bold mt-2">
+                    <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white mt-3">
                         {product.name}
                     </h1>
 
-                    <p className="text-yellow-500 text-lg mt-3">
-                        ⭐ {product.rating}
-                    </p>
+                    <div className="flex items-center gap-3 mt-4">
+                        <span className="text-yellow-500 text-2xl">★★★★★</span>
 
-                    <h2 className="text-3xl font-bold text-blue-600 mt-5">
+                        <span className="text-lg font-semibold text-slate-700 dark:text-gray-300">
+                            {product.rating}
+                        </span>
+                    </div>
+
+                    <h2 className="text-4xl font-bold text-cyan-600 mt-6">
                         ₹{product.price}
                     </h2>
 
-                    <p className="text-gray-600 mt-6">
+                    <p className="text-gray-600 dark:text-gray-300 leading-8 mt-6">
                         {product.description}
                     </p>
 
-                    <h3 className="text-xl font-bold mt-8">
-                        Specifications
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-5">
+                        Key Features
                     </h3>
 
-                    <ul className="list-disc ml-5 mt-3 space-y-2">
-                        {product.specifications.map((item, index) => (
-                            <li key={index}>{item}</li>
-                        ))}
-                    </ul>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-                    <div className="flex items-center gap-5 mt-8">
+                        {product.specifications.map((item, index) => (
+                            <div
+                                key={index}
+                                className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800 rounded-xl px-4 py-3"
+                            >
+                                <span className="text-green-500 text-xl">✓</span>
+
+                                <span className="text-slate-700 dark:text-gray-200">
+                                    {item}
+                                </span>
+                            </div>
+                        ))}
+
+                    </div>
+
+                    <div className="flex items-center gap-5 mt-10">
+
+                        <span className="font-semibold text-slate-700 dark:text-gray-200">
+                            Quantity
+                        </span>
 
                         <button
                             onClick={() =>
                                 quantity > 1 &&
                                 setQuantity(quantity - 1)
                             }
-                            className="bg-gray-200 w-10 h-10 rounded"
+                            className="w-11 h-11 rounded-xl bg-gray-200 hover:bg-gray-300 font-bold text-xl"
                         >
-                            -
+                            −
                         </button>
 
-                        <span className="text-xl font-bold">
+                        <span className="text-xl font-bold text-slate-900 dark:text-white">
                             {quantity}
                         </span>
 
@@ -99,21 +125,21 @@ function ProductDetails() {
                             onClick={() =>
                                 setQuantity(quantity + 1)
                             }
-                            className="bg-gray-200 w-10 h-10 rounded"
+                            className="w-11 h-11 rounded-xl bg-gray-200 hover:bg-gray-300 font-bold text-xl"
                         >
                             +
                         </button>
 
                     </div>
 
-                    <div className="flex gap-5 mt-10">
+                    <div className="flex flex-col sm:flex-row gap-5 mt-10">
 
                         <button
                             onClick={() => {
                                 addToCart(product);
                                 toast.success("Added to Cart");
                             }}
-                            className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700"
+                            className="flex-1 bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-4 rounded-xl font-semibold text-lg hover:scale-105 transition"
                         >
                             Add To Cart
                         </button>
@@ -123,9 +149,9 @@ function ProductDetails() {
                                 addWishlist(product);
                                 toast.success("Added to Wishlist");
                             }}
-                            className="border border-blue-600 px-8 py-3 rounded-lg hover:bg-blue-600 hover:text-white transition"
+                            className="flex-1 border-2 border-cyan-600 text-cyan-600 dark:text-cyan-400 py-4 rounded-xl font-semibold text-lg hover:bg-cyan-600 hover:text-white transition"
                         >
-                            Wishlist
+                            Add To Wishlist
                         </button>
 
                     </div>

@@ -15,19 +15,25 @@ export const WishlistProvider = ({ children }) => {
     }, [wishlist]);
 
     const addWishlist = (product) => {
-        const exists = wishlist.find(
-            (item) => item.id === product.id
-        );
+        setWishlist((prevWishlist) => {
+            const exists = prevWishlist.find(
+                (item) => item.id === product.id
+            );
 
-        if (!exists) {
-            setWishlist([...wishlist, product]);
-        }
+            if (exists) return prevWishlist;
+
+            return [...prevWishlist, product];
+        });
     };
 
     const removeWishlist = (id) => {
-        setWishlist(
-            wishlist.filter((item) => item.id !== id)
+        setWishlist((prevWishlist) =>
+            prevWishlist.filter((item) => item.id !== id)
         );
+    };
+
+    const clearWishlist = () => {
+        setWishlist([]);
     };
 
     return (
@@ -36,6 +42,7 @@ export const WishlistProvider = ({ children }) => {
                 wishlist,
                 addWishlist,
                 removeWishlist,
+                clearWishlist,
             }}
         >
             {children}
@@ -43,5 +50,4 @@ export const WishlistProvider = ({ children }) => {
     );
 };
 
-export const useWishlist = () =>
-    useContext(WishlistContext);
+export const useWishlist = () => useContext(WishlistContext);

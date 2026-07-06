@@ -6,64 +6,121 @@ import {
     FiYoutube,
 } from "react-icons/fi";
 
+import logo from "../assets/images/logo.webp";
+
 function Footer() {
     return (
-        <footer className="bg-slate-900 text-white mt-16">
-            <div className="max-w-7xl mx-auto px-5 py-12 grid md:grid-cols-4 gap-10">
+        <footer className="bg-slate-900 text-white ">
 
+            <div className="max-w-7xl mx-auto px-5 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+                {/* Logo & About */}
                 <div>
-                    <h2 className="text-2xl font-bold text-blue-400">
-                        Electronics Hub
-                    </h2>
+                    <Link to="/" className="flex items-center gap-3">
 
-                    <p className="mt-4 text-gray-400">
-                        Smart Gadgets. Smarter Living.
+                        <img
+                            src={logo}
+                            alt="Electronics Hub"
+                            className="w-16 h-16 object-contain hover:scale-150 transition duration-300"
+                        />
+
+                        <div>
+                            <h2 className="text-2xl font-bold text-cyan-400">
+                                Electronics Hub
+                            </h2>
+
+                            <p className="text-sm text-gray-400">
+                                Smart Gadgets. Smarter Living.
+                            </p>
+                        </div>
+
+                    </Link>
+
+                    <p className="mt-5 text-gray-400 leading-7">
+                        Discover premium electronics, smart gadgets,
+                        and innovative accessories designed to make
+                        your everyday life smarter and more connected.
                     </p>
                 </div>
 
+                {/* Quick Links */}
                 <div>
-                    <h3 className="font-semibold mb-4">
+                    <h3 className="font-semibold text-lg mb-4">
                         Quick Links
                     </h3>
 
-                    <div className="space-y-2">
-                        <Link to="/">Home</Link><br />
-                        <Link to="/products">Products</Link><br />
-                        <Link to="/about">About</Link><br />
-                        <Link to="/contact">Contact</Link>
+                    <div className="space-y-3 text-gray-400">
+                        <Link
+                            to="/"
+                            className="block hover:text-cyan-400 transition"
+                        >
+                            Home
+                        </Link>
+
+                        <Link
+                            to="/products"
+                            className="block hover:text-cyan-400 transition"
+                        >
+                            Products
+                        </Link>
+
+                        <Link
+                            to="/about"
+                            className="block hover:text-cyan-400 transition"
+                        >
+                            About
+                        </Link>
+
+                        <Link
+                            to="/contact"
+                            className="block hover:text-cyan-400 transition"
+                        >
+                            Contact
+                        </Link>
                     </div>
                 </div>
 
+                {/* Support */}
                 <div>
-                    <h3 className="font-semibold mb-4">
+                    <h3 className="font-semibold text-lg mb-4">
                         Support
                     </h3>
 
-                    <div className="space-y-2 text-gray-400">
-                        <p>FAQ</p>
-                        <p>Privacy Policy</p>
-                        <p>Terms & Conditions</p>
+                    <div className="space-y-3 text-gray-400">
+                        <p className="hover:text-cyan-400 cursor-pointer transition">
+                            FAQ
+                        </p>
+
+                        <p className="hover:text-cyan-400 cursor-pointer transition">
+                            Privacy Policy
+                        </p>
+
+                        <p className="hover:text-cyan-400 cursor-pointer transition">
+                            Terms & Conditions
+                        </p>
                     </div>
                 </div>
 
-                <div>
-                    <h3 className="font-semibold mb-4">
+                {/* Follow Us */}
+                <div className="md:pl-8">
+                    <h3 className="font-semibold text-lg mb-4">
                         Follow Us
                     </h3>
 
-                    <div className="flex gap-4 text-2xl">
-                        <FiFacebook className="cursor-pointer hover:text-blue-400" />
-                        <FiInstagram className="cursor-pointer hover:text-pink-500" />
-                        <FiTwitter className="cursor-pointer hover:text-sky-400" />
-                        <FiYoutube className="cursor-pointer hover:text-red-500" />
+                    <div className="flex gap-5 text-2xl">
+                        <FiFacebook className="cursor-pointer hover:text-blue-500 transition" />
+                        <FiInstagram className="cursor-pointer hover:text-pink-500 transition" />
+                        <FiTwitter className="cursor-pointer hover:text-sky-400 transition" />
+                        <FiYoutube className="cursor-pointer hover:text-red-500 transition" />
                     </div>
                 </div>
 
             </div>
 
             <div className="border-t border-slate-700 py-5 text-center text-gray-400">
-                © {new Date().getFullYear()} Electronics Hub. All rights reserved.
+                © {new Date().getFullYear()} Electronics Hub. All Rights Reserved.
             </div>
+
         </footer>
     );
 }

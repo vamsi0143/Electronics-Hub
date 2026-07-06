@@ -11,7 +11,7 @@ function ProductCard({ product }) {
     return (
         <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden">
             <img
-                src={product.image}
+                src={product.images[0]}
                 alt={product.name}
                 className="h-60 w-full object-cover"
             />
@@ -36,6 +36,7 @@ function ProductCard({ product }) {
                         onClick={() => {
                             addWishlist(product);
                             toast.success("Added to Wishlist");
+
                         }}
                     >
                         <FiHeart size={22} />
@@ -43,6 +44,7 @@ function ProductCard({ product }) {
 
                     <button
                         onClick={() => {
+
                             addToCart(product);
                             toast.success("Added to Cart");
                         }}
